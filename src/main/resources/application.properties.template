@@ -1,0 +1,25 @@
+spring.application.name=enterprise-library
+management.endpoint.health.show-details=always
+management.endpoints.web.exposure.include=info,health
+spring.profiles.active=dev
+
+logging.pattern.console=%d{HH:mm:ss} %clr(%5p) [%t] %clr(%logger{36}){cyan} : %m%n
+# ---- LOGGING ----
+logging.level.root=INFO
+
+# Reduce Hibernate noise
+logging.level.org.hibernate=ERROR
+logging.level.org.hibernate.SQL=ERROR
+logging.level.org.hibernate.orm.jdbc.bind=ERROR
+
+# Reduce Tomcat startup noise
+logging.level.org.apache.catalina=ERROR
+logging.level.org.apache.coyote=ERROR
+
+# Make Liquibase very visible
+logging.level.liquibase=INFO
+logging.level.liquibase.changelog=INFO
+logging.level.liquibase.util=INFO
+
+# (Optional) Security visibility later
+logging.level.org.springframework.security=INFO

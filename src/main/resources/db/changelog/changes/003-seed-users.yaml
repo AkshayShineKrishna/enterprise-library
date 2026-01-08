@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-seed-admin-user
+      author: assignment
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: admin
+              - column:
+                  name: password
+                  value: $2a$10$0ID7bBCE3m2bN0ONcEksR.BCd4we55ZeraZO7PTlPMZpvqW96AZke
+              - column:
+                  name: role
+                  value: ROLE_ADMIN
+
+  - changeSet:
+      id: 004-seed-member-user
+      author: assignment
+      context: dev
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: member
+              - column:
+                  name: password
+                  value: $2a$10$pWTndH7YRHgjIyuriYOsIe2JSdjZhOo2cX.S4KmEZcD2esMQxcv4q
+              - column:
+                  name: role
+                  value: ROLE_USER
